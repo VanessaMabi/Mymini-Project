@@ -26,7 +26,7 @@ export class MmpPomLogin {
   }
 
   async goto(): Promise<void> {
-    await this.page.goto(process.env.MMP_URL ?? 'https://shop.missionplaywright.fr/auth');
+    await this.page.goto(process.env.MMP_URL || 'https://shop.missionplaywright.fr/auth');
   }
 
   async login(email: string, password: string): Promise<void> {

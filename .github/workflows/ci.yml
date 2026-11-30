@@ -148,7 +148,7 @@ jobs:
 
       - name: Cache des navigateurs
         id: pw-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ~/.cache/ms-playwright
           key: pw-${{ runner.os }}-${{ steps.pw.outputs.version }}-${{ matrix.browser }}
@@ -166,7 +166,7 @@ jobs:
 
       - name: Artefact — rapport blob
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: blob-report-${{ matrix.browser }}
           path: blob-report/
@@ -174,7 +174,7 @@ jobs:
 
       - name: Artefact — résultats Allure
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: allure-results-${{ matrix.browser }}
           path: allure-results/
@@ -198,14 +198,14 @@ jobs:
       - run: npm ci
 
       - name: Récupération des rapports blob
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v7
         with:
           pattern: blob-report-*
           path: all-blob-reports
           merge-multiple: true
 
       - name: Récupération des résultats Allure
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v7
         with:
           pattern: allure-results-*
           path: allure-results
@@ -238,14 +238,14 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Artefact — rapport Playwright
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: playwright-report
           path: playwright-report/
           retention-days: 30
 
       - name: Artefact — rapport Allure
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: allure-report
           path: allure-report/
