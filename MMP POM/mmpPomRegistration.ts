@@ -39,7 +39,7 @@ export class MmpPomRegistration {
   }
 
   async goto(): Promise<void> {
-    await this.page.goto(process.env.MMP_URL ?? 'https://shop.missionplaywright.fr/auth');
+    await this.page.goto(process.env.MMP_URL || 'https://shop.missionplaywright.fr/auth');
   }
 
   async openRegistrationForm(): Promise<void> {
